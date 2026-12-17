@@ -246,6 +246,284 @@ body[data-design] .section-title::after{content:"";display:block;width:.9em;heig
 body[data-design] #journey .section-title::after{background:#ff5fa2}body[data-design] #solutions .section-title::after{background:#f5b800}
 body[data-design] #solutions{background:#f1f2ff}
 body[data-design] #journey{background:#fff5f9;--bg:#fff5f9}
+
+/* Visual polish: black typography, quiet warm palette and shared corner radii. */
+body[data-design]{
+ --bg:#faf9f4;--paper:#fffefa;--panel:#eef1e7;--ink:#000;--muted:#000;
+ --accent:#a8b89a;--line:#d7d9ce;--soft-yellow:#f3efc8;--soft-sage:#e9eee2;
+ --radius:14px;--button-radius:12px;background:var(--bg);color:#000
+}
+
+body[data-design] .nav{background:var(--bg);border-color:var(--line)}
+body[data-design] .navlinks a{border:0;border-radius:var(--button-radius);padding:10px 12px;transition:background .2s,transform .2s}
+body[data-design] .navlinks a.active,body[data-design] .navlinks a:hover{background:var(--soft-yellow);border-color:transparent}
+body[data-design] .email-pending a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+body[data-design] .langs{display:flex;gap:4px;padding:3px;background:#fffefa;border:1px solid var(--line);border-radius:999px}
+body[data-design] .langs button,body[data-design] .langs button[aria-pressed=true]{display:grid;place-items:center;width:38px;height:38px;padding:4px;border:1px solid transparent;border-radius:50%;background:transparent;opacity:1;transition:background .2s,border-color .2s,transform .2s;flex:none}
+body[data-design] .langs button[aria-pressed=true]{border-color:#000;background:var(--soft-yellow)}
+body[data-design] .langs button:hover{background:var(--soft-sage);transform:translateY(-1px)}
+body[data-design] .langs svg{width:28px;height:28px;border-radius:50%;box-shadow:none;overflow:hidden}
+body[data-design] .navtoggle,body[data-design] .control{border-radius:var(--button-radius);transition:background .2s,transform .2s}
+body[data-design] .control:hover,body[data-design] .control[aria-pressed=true]{background:var(--soft-yellow);border-color:#a8b89a}
+body[data-design] #home .capabilities button{background:var(--paper);border:1px solid var(--line);border-radius:var(--button-radius);justify-content:center;text-align:center;transition:background .2s,border-color .2s,transform .2s}
+body[data-design] #home .capabilities button:nth-child(n){border-color:var(--line)}
+body[data-design] #home .capabilities button::before{display:none}
+body[data-design] #home .capabilities button:hover{background:var(--soft-yellow);border:1px solid #a8b89a;transform:translateY(-2px)}
+body[data-design] #home .hero-card{border-radius:var(--radius);border:0;box-shadow:none;background:transparent}
+body[data-design] #home .hero-card:hover{box-shadow:0 10px 22px #0002}
+body[data-design] #experience .metrics{border-color:var(--line)}
+body[data-design] #experience .metric{border-color:var(--line)}
+body[data-design=b] #experience .metric,body[data-design=c] #experience .metric{border-radius:var(--radius);background:var(--soft-sage)}
+body[data-design] #brand-track .logo-item img{border-color:var(--line);border-radius:50%!important}
+body[data-design] #gallery-track .work-item{border-radius:var(--radius);box-shadow:none}
+body[data-design] #gallery-track .work-item img,body[data-design] #gallery-track .work-item video{border-radius:inherit}
+body[data-design] .section-title::after{background:var(--accent)}
+body[data-design] #journey{background:#f4f1e7;--bg:#f4f1e7}
+body[data-design] #journey .section-title::after,body[data-design] #solutions .section-title::after{background:var(--accent)}
+body[data-design] .journey-item::before,body[data-design] .journey-item:nth-child(3n+2)::before,body[data-design] .journey-item:nth-child(3n)::before{background:var(--accent);outline-color:var(--accent)}
+body[data-design] #journey .company-logo{border-radius:var(--radius)}
+body[data-design] #solutions{background:var(--soft-sage)}
+body[data-design] #solutions .service-controls{gap:6px}
+body[data-design] #solutions .service-control{border:1px solid transparent;border-radius:var(--button-radius);padding:16px 14px;transition:background .2s,border-color .2s}
+body[data-design] #solutions .service-control:hover{background:#f8f9f3}
+body[data-design] #solutions .service-control[aria-selected=true]{background:var(--soft-yellow);border-color:#d7d9ce}
+body[data-design] #solutions .service-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 18px #0000000d}
+body[data-design] #solutions .service-card.front{background:var(--paper);border-color:var(--line)}
+body[data-design] #solutions .service-card li::before{background:var(--accent);border-radius:50%}
+body[data-design] .stage{border-radius:var(--button-radius);box-shadow:none}
+body[data-design] #contact.contact-section{background:var(--soft-yellow);color:#000;--line:#ccc7a6}
+body[data-design] #contact #contact-links .contact-button{color:#000!important;background:var(--paper);border:1px solid #b8b59d;border-radius:var(--button-radius);transition:background .2s,border-color .2s,transform .2s}
+body[data-design] #contact #contact-links .contact-button:hover{color:#000!important;background:var(--soft-sage);border-color:#a8b89a;transform:translateY(-2px)}
+body[data-design] :focus-visible{outline:2px solid #000;outline-offset:3px}
+@media(max-width:800px){
+ body[data-design] .navlinks a{padding:10px 12px}
+ body[data-design] .langs{gap:2px;padding:2px}
+ body[data-design] .langs button,body[data-design] .langs button[aria-pressed=true]{width:33px;height:33px;padding:3px}
+ body[data-design] .langs svg{width:25px;height:25px}
+ body[data-design] #solutions .service-control{padding:12px 10px}
+}
+
+/* Palette refinement: neutral typography with restrained teal and orange accents. */
+body[data-design]{
+ --bg:#f5f5f5;--paper:#fcfcfc;--panel:#e5eeee;--ink:#303841;--muted:#63686c;
+ --accent:#76abae;--line:#d2d9da;--soft-yellow:#e0ebec;--soft-sage:#e8efef;
+ --highlight:#ff5722;background:var(--bg);color:var(--ink)
+}
+body[data-design] *:not(svg):not(svg *){color:var(--ink)!important}
+body[data-design] .metric span,body[data-design] .period,body[data-design] .role,
+body[data-design] .education .program,body[data-design] .subtle,
+body[data-design] .service-card li,body[data-design] .service-card .month,
+body[data-design] .navlinks a:not(.active),body[data-design] .email-pending,
+body[data-design] .email-pending a{color:var(--muted)!important}
+body[data-design] .navlinks a:hover,body[data-design] .navlinks a.active{color:var(--ink)!important;background:var(--soft-yellow)}
+body[data-design] #home .name span,body[data-design] #experience .metric strong{color:var(--ink)!important}
+body[data-design] .langs button[aria-pressed=true]{border-color:var(--accent);background:var(--soft-yellow)}
+body[data-design] #home .capabilities button:nth-child(n):hover{background:var(--soft-yellow);border-color:var(--accent)}
+body[data-design] .control:hover,body[data-design] .control[aria-pressed=true]{border-color:var(--accent)}
+body[data-design] #journey{background:var(--bg);--bg:#f5f5f5}
+body[data-design] #solutions{background:var(--soft-sage)}
+body[data-design] #solutions .service-control[aria-selected=true]{background:var(--soft-yellow);border-color:var(--accent)}
+body[data-design] #solutions .service-control:hover{background:#f5f5f5}
+body[data-design] .section-title::after,body[data-design] #journey .section-title::after,body[data-design] #solutions .section-title::after{background:var(--highlight)}
+body[data-design] #contact.contact-section{background:#dce9e9;--line:#b6ced0}
+body[data-design] #contact #contact-links .contact-button{color:var(--ink)!important;border-color:#a8c5c7;background:var(--paper);gap:10px;align-items:center;justify-content:center}
+body[data-design] #contact #contact-links .contact-button:hover{color:var(--ink)!important;background:#f5f5f5;border-color:var(--accent);box-shadow:0 4px 12px #3038410d}
+body[data-design] #contact #contact-links .contact-button::after{display:none}
+body[data-design] #contact #contact-links .contact-button::before{
+ content:"";width:18px;height:18px;flex:0 0 18px;background:currentColor;
+ mask:var(--contact-icon) center/contain no-repeat;-webkit-mask:var(--contact-icon) center/contain no-repeat;
+}
+body[data-design] #contact #contact-links .contact-button:nth-child(1){
+ --contact-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2.5'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E")
+}
+body[data-design] #contact #contact-links .contact-button:nth-child(2){
+ --contact-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z'/%3E%3C/svg%3E")
+}
+body[data-design] #contact #contact-links .contact-button:nth-child(3){
+ --contact-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.3c0-1.3-.4-2.2-1.6-2.2-1.2 0-1.9.9-1.9 2.2V19h-3V9h3v1.4a3.4 3.4 0 0 1 3-1.7c2.3 0 3.5 1.5 3.5 4.4Z'/%3E%3C/svg%3E")
+}
+body[data-design] :focus-visible{outline-color:var(--ink)}
+
+/* Final color and movement refinement; palette accents stay separate from text. */
+body[data-design]{
+ --headline:#000;--ink:#303841;--muted:#5d6469;
+ --line:#c9d5d6;--soft-yellow:#d6e8e8;--soft-sage:#dceaea;
+ --warm:#f9e5dd;--teal-panel:#d5e7e8;
+}
+body[data-design] #home .name span,body[data-design] .section-title,
+body[data-design] #experience .metric strong,body[data-design] #experience .metric .award-num,
+body[data-design] #journey .company,body[data-design] #solutions .service-control,
+body[data-design] #solutions .service-card h3{color:var(--headline)!important}
+body[data-design] #solutions .service-card .month{color:var(--muted)!important}
+body[data-design] .navlinks a.active{background:#c8e1e2;color:var(--headline)!important}
+body[data-design] .langs button[aria-pressed=true]{background:#d2e8e8;border-color:#76abae}
+body[data-design] #home .capabilities button:nth-child(n){background:#edf4f4;border-color:#b3ced0}
+body[data-design] #home .capabilities button:nth-child(2n){background:#fbefea;border-color:#efcfbf}
+body[data-design] #home .capabilities button:nth-child(n):hover{background:#cee4e5;border-color:#76abae}
+body[data-design] #home .capabilities button:nth-child(2n):hover{background:#f9dfd2;border-color:#ff5722}
+body[data-design] #home .hero-card{
+ border:1.5px solid #76abae;box-shadow:0 3px 12px #30384114;
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+ animation:hero-drift 8s ease-in-out infinite;
+}
+body[data-design] #home .hero-card:nth-child(1){border-color:#ff5722;animation-duration:8.5s;animation-delay:-2.2s}
+body[data-design] #home .hero-card:nth-child(2){border-color:#76abae;animation-duration:9.2s;animation-delay:-5.1s}
+body[data-design] #home .hero-card:nth-child(3){border-color:#76abae;animation-duration:7.8s;animation-delay:-3.6s}
+body[data-design] #home .hero-card:nth-child(4){border-color:#ffab87;animation-duration:8.8s;animation-delay:-6.7s}
+body[data-design] #home .hero-card:hover{animation-play-state:paused;box-shadow:0 12px 24px #30384126}
+@keyframes hero-drift{
+ 0%,100%{translate:0 2px}
+ 25%{translate:2px -3px}
+ 50%{translate:0 -8px}
+ 75%{translate:-2px -3px}
+}
+body[data-design] #experience{background:#e6efef}
+body[data-design] #experience .metrics{border-color:#bbced0}
+body[data-design] #experience .metric:last-child{border-radius:0 10px 10px 0;background:#f9e5dd}
+body[data-design] #journey .journey-item::before{background:#76abae;outline-color:#76abae}
+body[data-design] #journey .journey-item:nth-child(3n+2)::before{background:#ff5722;outline-color:#ff5722}
+body[data-design] #solutions{background:#d5e7e8}
+body[data-design] #solutions .service-control[aria-selected=true]{background:#b6d5d7;border-color:#76abae}
+body[data-design] #solutions .service-control:hover{background:#e9f2f2}
+body[data-design] #solutions .service-card.front{border-top:3px solid #76abae}
+body[data-design] #solutions .service-card li::before{background:#538b8e}
+body[data-design] #contact.contact-section{background:#76abae;--line:#76abae}
+body[data-design] #contact #contact-links .contact-button{background:#f5f5f5;border-color:#f5f5f5}
+body[data-design] #contact #contact-links .contact-button:hover{background:#fbefea;border-color:#ff5722}
+@media(max-width:800px){
+ body[data-design] #experience .metric:last-child{border-radius:0 0 10px 0}
+ body[data-design] #home .hero-card{border-width:1px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-design] #home .hero-card{animation:none!important;translate:none}
+}
+
+/* Strict Color Hunt palette: no off-palette pastel fills. */
+body[data-design]{
+ --bg:#f5f5f5;--paper:#f5f5f5;--panel:#f5f5f5;
+ --ink:#303841;--headline:#000;--muted:#5d6469;
+ --accent:#76abae;--highlight:#ff5722;--line:#30384133;
+ --soft-yellow:#76abae;--soft-sage:#76abae;--warm:#ff5722;--teal-panel:#76abae;
+ background:#f5f5f5
+}
+body[data-design] .nav,body[data-design] .langs{background:#f5f5f5;border-color:var(--line)}
+body[data-design] .navlinks a.active,body[data-design] .navlinks a:hover{background:#76abae;color:#000!important}
+body[data-design] .langs button[aria-pressed=true],body[data-design] .langs button:hover{background:#76abae;border-color:#303841}
+body[data-design] #home .capabilities button:nth-child(n){background:#f5f5f5;border:1px solid #76abae}
+body[data-design] #home .capabilities button:nth-child(n):hover{background:#76abae;border-color:#76abae;color:#000!important}
+body[data-design] #home .hero-card:nth-child(1),body[data-design] #home .hero-card:nth-child(4){border-color:#ff5722}
+body[data-design] #home .hero-card:nth-child(2),body[data-design] #home .hero-card:nth-child(3){border-color:#76abae}
+body[data-design] #experience{background:#76abae;border-color:#76abae}
+body[data-design] #experience .metrics,body[data-design] #experience .metric{border-color:#30384155}
+body[data-design] #experience .metric:nth-child(n){background:transparent}
+body[data-design] #experience .metric:last-child{background:transparent;border-radius:0}
+body[data-design] #experience .metric span:not(.award-num){color:#303841!important}
+body[data-design] #brand-track .logo-item img{border-color:#30384133}
+body[data-design] #works,body[data-design] #journey{background:#f5f5f5;--bg:#f5f5f5}
+body[data-design] #journey .company-logo{background:#f5f5f5}
+body[data-design] #solutions{background:#f5f5f5}
+body[data-design] #solutions .service-control[aria-selected=true]{background:#76abae;border-color:#76abae}
+body[data-design] #solutions .service-control:hover{background:#76abae}
+body[data-design] #solutions .service-card{background:#f5f5f5;border-color:#30384133}
+body[data-design] #solutions .service-card.front{border-color:#76abae}
+body[data-design] #solutions .service-card li::before{background:#76abae}
+body[data-design] .stage{background:#f5f5f5;border-color:#76abae}
+body[data-design] #contact.contact-section{background:#303841;--line:#303841;border-top:4px solid #ff5722}
+body[data-design] #contact #contact-links .contact-button{background:#f5f5f5;border-color:#f5f5f5}
+body[data-design] #contact #contact-links .contact-button:hover{background:#76abae;border-color:#76abae;color:#000!important}
+
+/* Orange-led palette, compact metric tiles, one highlighted career milestone. */
+body[data-design] .navlinks a.active,body[data-design] .navlinks a:hover{
+ background:#ff5722;color:#000!important
+}
+body[data-design] .langs button[aria-pressed=true]{background:#f5f5f5;border:2px solid #ff5722}
+body[data-design] #home .capabilities button:nth-child(n){
+ background:#f5f5f5;border:1.5px solid #ff5722;color:#303841!important
+}
+body[data-design] #home .capabilities button:nth-child(n):hover{
+ background:#ff5722;border-color:#ff5722;color:#000!important
+}
+body[data-design] #home .hero-card:nth-child(n){
+ border:1.5px solid #303841;box-shadow:0 4px 12px #30384120
+}
+body[data-design] #home .hero-card:nth-child(n):hover{border-color:#ff5722;box-shadow:0 12px 24px #30384130}
+body[data-design] #experience{background:#f5f5f5;border-color:#30384133}
+body[data-design] #experience .metrics{
+ grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border:0;margin:0 0 18px
+}
+body[data-design] #experience .metric:nth-child(n){
+ border:0;border-radius:14px;background:#76abae;padding:18px 20px!important;
+ min-height:118px;gap:8px
+}
+body[data-design] #experience .metric:last-child{background:#ff5722;border-radius:14px}
+body[data-design] #experience .metric span:not(.award-num){color:#303841!important}
+body[data-design] #experience .metric:last-child span:not(.award-num){color:#222!important}
+body[data-design] #brand-track .logo-item img{border-color:#30384133}
+body[data-design] #journey .journey-item:nth-child(n)::before{
+ background:#303841;outline-color:#303841;border-color:#f5f5f5
+}
+body[data-design] #journey .journey-item:last-child::before{
+ background:#ff5722;outline-color:#ff5722
+}
+body[data-design] #journey .journey-item:last-child .company-logo{
+ outline:2px solid #ff5722;outline-offset:3px
+}
+body[data-design] #solutions .service-control[aria-selected=true]{
+ background:#ff5722;border-color:#ff5722
+}
+body[data-design] #solutions .service-control:hover{background:#76abae}
+body[data-design] #solutions .service-control[aria-selected=true]:hover{background:#ff5722}
+body[data-design] #solutions .service-card.front{border-top:3px solid #ff5722}
+body[data-design] #contact.contact-section{border-top:5px solid #ff5722}
+body[data-design] #contact #contact-links .contact-button:hover{
+ background:#ff5722;border-color:#ff5722;color:#000!important
+}
+@media(max-width:800px){
+ body[data-design] #experience .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body[data-design] #experience .metric:nth-child(n){min-height:105px;padding:12px 10px!important;border-radius:12px}
+ body[data-design] #home .hero-card:nth-child(n){border-width:1px}
+}
+
+/* Match every hero frame, remove the baked-in dark car-art edge visually. */
+body[data-design] #home .hero-card:nth-child(n){border:1.5px solid #303841}
+body[data-design] #home .hero-card:nth-child(2) img{transform:scale(1.045);transform-origin:center}
+body[data-design] #home .hero-card:nth-child(n):hover{border-color:#ff5722}
+body[data-design] #journey .journey-item:nth-child(n)::before{background:#76abae;outline-color:#76abae}
+body[data-design] #journey .journey-item:last-child::before{background:#ff5722;outline-color:#ff5722}
+
+/* Navigation highlight uses the palette teal; keep only the Windfor's timeline marker accent. */
+body[data-design] .navlinks a.active,body[data-design] .navlinks a:hover{background:#76abae;color:#000!important}
+body[data-design] #journey .journey-item:last-child .company-logo{outline:0;outline-offset:0}
+
+/* Solutions: one selected accent, quiet neutral hover without a second colored fill. */
+body[data-design] #solutions .service-control{
+ background:transparent;border:1px solid transparent;transform:none;
+ transition:border-color .2s ease,background-color .2s ease;
+}
+body[data-design] #solutions .service-control:not([aria-selected=true]):hover{
+ background:transparent;border-color:#30384155;color:#000!important
+}
+body[data-design] #solutions .service-control[aria-selected=true],
+body[data-design] #solutions .service-control[aria-selected=true]:hover{
+ background:transparent;border:1px solid #ff5722;box-shadow:inset 4px 0 0 #ff5722;transform:none
+}
+body[data-design] #solutions .service-control[aria-selected=true]::after{
+ border-color:#ff5722
+}
+
+/* Softer service navigation labels, maintaining a clear selection hierarchy. */
+body[data-design] #solutions .service-control{color:#5d6469!important}
+body[data-design] #solutions .service-control:not([aria-selected=true]):hover{color:#303841!important}
+body[data-design] #solutions .service-control[aria-selected=true],
+body[data-design] #solutions .service-control[aria-selected=true]:hover{color:#303841!important}
+
+/* Page scrollbar: visible on the right, themed to the existing palette. */
+html{overflow-y:scroll;scrollbar-width:auto;scrollbar-color:#76abae #f5f5f5}
+html::-webkit-scrollbar{width:11px}
+html::-webkit-scrollbar-track{background:#f5f5f5}
+html::-webkit-scrollbar-thumb{background:#76abae;border:2px solid #f5f5f5;border-radius:8px}
+html::-webkit-scrollbar-thumb:hover{background:#303841}
+@media(max-width:800px){html{overflow-y:auto}}
 </style>
 </head>
 <body data-design="a" lang="en">
@@ -255,7 +533,7 @@ body[data-design] #journey{background:#fff5f9;--bg:#fff5f9}
   <nav class="navlinks" id="navlinks" aria-label="Main navigation"></nav>
   <div class="navright">
    <span id="header-email" class="email-pending"></span>
-   <div class="langs" aria-label="Language"><button data-lang="en" aria-pressed="true" aria-label="English" title="English"><svg viewBox="0 0 60 40"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button><button data-lang="ka" aria-pressed="false" aria-label="ქართული" title="ქართული"><svg viewBox="0 0 60 40"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#e8112d" d="M26 0h8v16h26v8H34v16h-8V24H0v-8h26zM12 4h2v3h3v2h-3v3h-2v-3h-3v-2h3zM46 4h2v3h3v2h-3v3h-2v-3h-3v-2h3zM12 28h2v3h3v2h-3v3h-2v-3h-3v-2h3zM46 28h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></button></div>
+   <div class="langs" aria-label="Language"><button data-lang="en" aria-pressed="true" aria-label="English" title="English"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button><button data-lang="ka" aria-pressed="false" aria-label="ქართული" title="ქართული"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#e8112d" d="M26 0h8v16h26v8H34v16h-8V24H0v-8h26zM12 4h2v3h3v2h-3v3h-2v-3h-3v-2h3zM46 4h2v3h3v2h-3v3h-2v-3h-3v-2h3zM12 28h2v3h3v2h-3v3h-2v-3h-3v-2h3zM46 28h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></button></div>
   </div>
  </div>
 </header>
